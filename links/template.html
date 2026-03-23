@@ -23,97 +23,112 @@
             document.body.className = savedTheme;
         })();
     </script>
-    <div class="blob-container">
+    <div class="blob-container" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
 
-    <header class="glass-nav">
+    <!-- ═══════════════════════════════════════════
+         NAVBAR
+    ════════════════════════════════════════════ -->
+    <header class="glass-nav" role="banner">
         <div class="container nav-content">
-            <div class="logo">
-                <a href="../index.html" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.5rem;">
-                    <i class="ph-bold ph-graduation-cap"></i>
-                    <span>Sarkari<span class="highlight">Result</span></span>
-                </a>
-            </div>
-            <nav class="desktop-nav">
-                <a href="../index.html">Home</a>
-                <a href="../index.html#latest-jobs">Latest Jobs</a>
+            <!-- Logo -->
+            <a href="../index.html" class="logo" aria-label="Sarkari Result Home">
+                <i class="ph-bold ph-graduation-cap"></i>
+                <span>Sarkari<span class="highlight">Result</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#latest-jobs">Jobs</a>
                 <a href="../index.html#admit-card">Admit Card</a>
                 <a href="../index.html#result">Result</a>
+                <a href="../index.html#answer-key">Answer Key</a>
+                <a href="../index.html#admission">Admission</a>
             </nav>
+
+            <!-- Nav Actions -->
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn">
-                    <i class="ph ph-moon"></i>
+                <div class="search-box" role="search">
+                    <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" placeholder="Search jobs, results..." aria-label="Search">
+                </div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="ph ph-sun"></i>
+                </button>
+                <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
+                    <i class="ph ph-list"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="container detail-container">
+    <main class="container detail-container" style="margin-top: 100px;">
         <nav class="breadcrumb">
             <a href="../index.html">Home</a> <i class="ph ph-caret-right"></i>
             <span>Detail Page</span> <i class="ph ph-caret-right"></i>
             <span>{{TITLE}}</span>
         </nav>
 
-        <section class="job-header glass">
-            <h1>{{TITLE}}</h1>
-            <p class="subtitle">Official Notification and Application Details 2026</p>
-            <div class="post-meta">
-                <span><i class="ph ph-calendar"></i> Post Date: March 2026</span>
-                <span><i class="ph ph-clock"></i> Status: Active</span>
+        <section class="info-card glass" style="padding: 2rem; border-radius: 25px; margin-bottom: 2rem; background: linear-gradient(135deg, rgba(99, 103, 255, 0.1), rgba(167, 139, 250, 0.1)); border: 1px solid rgba(99, 103, 255, 0.2);">
+            <h1 style="color: var(--primary); font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;">{{TITLE}}</h1>
+            <div class="post-meta" style="opacity: 0.8; display: flex; gap: 2rem; font-weight: 600; font-size: 0.9rem;">
+                <span><i class="ph-bold ph-calendar"></i> Post Date: March 2026</span>
+                <span><i class="ph-bold ph-circle-wavy-check"></i> Status: Active</span>
             </div>
         </section>
 
         <div class="detail-grid">
             <div class="detail-main">
-                <section class="info-group glass">
-                    <div class="group-title">
+                <section class="info-group glass" style="border-radius: 20px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="group-title" style="color: var(--primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i class="ph-bold ph-info"></i> Short Information
                     </div>
-                    <p>
+                    <p style="font-size: 1rem; line-height: 1.7; opacity: 0.9;">
                         The department has invited online applications for the recruitment of <strong>{{TITLE}}</strong>. 
                         Candidates who are interested in this vacancy and have completed all eligibility criteria can read the full notification and apply online before the last date.
                     </p>
                 </section>
 
                 <div class="tables-container">
-                    <section class="table-card glass">
-                        <h3><i class="ph ph-calendar-check"></i> Important Dates</h3>
-                        <table>
-                            <tr><td>Application Start</td><td class="val">March 2026</td></tr>
-                            <tr><td>Apply Online Last Date</td><td class="val highlight">Check Notification</td></tr>
-                            <tr><td>Exam Date</td><td class="val">To be notified</td></tr>
-                            <tr><td>Result Date</td><td class="val">Coming Soon</td></tr>
+                    <section class="table-card glass" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+                        <h3 style="background: rgba(99, 103, 255, 0.1); padding: 1rem; font-size: 1.1rem;"><i class="ph-bold ph-calendar-check"></i> Important Dates</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr><td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);">Application Start</td><td class="val" style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">March 2026</td></tr>
+                            <tr><td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);">Apply Online Last Date</td><td class="val highlight" style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--accent);">Check Notification</td></tr>
+                            <tr><td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);">Exam Date</td><td class="val" style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">To be notified</td></tr>
+                            <tr><td style="padding: 0.8rem 1rem;">Result Date</td><td class="val" style="padding: 0.8rem 1rem; font-weight: 600;">Coming Soon</td></tr>
                         </table>
                     </section>
-                    <section class="table-card glass">
-                        <h3><i class="ph ph-currency-inr"></i> Application Fee</h3>
-                        <table>
-                            <tr><td>General / OBC / EWS</td><td class="val highlight">Check Notification</td></tr>
-                            <tr><td>SC / ST / PH / Female</td><td class="val">Check Notification</td></tr>
-                            <tr><td colspan="2" class="note">Payment Mode: Net Banking, Credit/Debit Cards, or UPI.</td></tr>
+                    <section class="table-card glass" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+                        <h3 style="background: rgba(168, 85, 247, 0.1); padding: 1rem; font-size: 1.1rem;"><i class="ph-bold ph-currency-inr"></i> Application Fee</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr><td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);">General / OBC / EWS</td><td class="val highlight" style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--primary);">Check Notification</td></tr>
+                            <tr><td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);">SC / ST / PH / Female</td><td class="val" style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">Check Notification</td></tr>
+                            <tr><td colspan="2" class="note" style="padding: 0.8rem 1rem; font-size: 0.85rem; opacity: 0.7;">Payment Mode: Net Banking, Credit/Debit Cards, or UPI.</td></tr>
                         </table>
                     </section>
                 </div>
 
-                <section class="table-card glass full-width">
-                     <h3><i class="ph ph-graduation-cap"></i> Eligibility & Vacancy Details</h3>
-                     <table>
+                <section class="table-card glass full-width" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+                     <h3 style="background: linear-gradient(90deg, rgba(99, 103, 255, 0.1), rgba(168, 85, 247, 0.1)); padding: 1rem; font-size: 1.1rem;"><i class="ph-bold ph-graduation-cap"></i> Eligibility & Vacancy Details</h3>
+                     <table style="width: 100%; border-collapse: collapse;">
                          <thead>
-                             <tr>
-                                 <th>Posts Name</th>
-                                 <th>Total Post</th>
-                                 <th>Eligibility</th>
+                             <tr style="background: rgba(0,0,0,0.03);">
+                                 <th style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: left;">Posts Name</th>
+                                 <th style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: center;">Total Post</th>
+                                 <th style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: left;">Eligibility</th>
                              </tr>
                          </thead>
                          <tbody>
                              <tr>
-                                 <td>{{TITLE}}</td>
-                                 <td class="val">Various</td>
-                                 <td>
-                                     <ul class="sidebar-list">
+                                 <td style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 700;">{{TITLE}}</td>
+                                 <td class="val" style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: center; font-weight: 600;">Various</td>
+                                 <td style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                                     <ul class="sidebar-list" style="padding-left: 1.2rem; font-size: 0.95rem;">
                                          <li>Educational Qualification as per Post Requirements.</li>
                                          <li>Age Limit: As per departmental rules.</li>
                                          <li>Read the Notification for full category-wise details.</li>
@@ -124,11 +139,11 @@
                      </table>
                 </section>
 
-                <section class="info-group glass">
-                    <div class="group-title">
+                <section class="info-group glass" style="border-radius: 20px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="group-title" style="color: var(--secondary); font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i class="ph-bold ph-list-numbers"></i> How to Apply
                     </div>
-                    <ul class="process-list">
+                    <ul class="process-list" style="padding-left: 1.2rem; font-size: 1rem; line-height: 1.8; opacity: 0.9;">
                         <li>Candidate can apply online from the link provided below.</li>
                         <li>Must check all documents - Eligibility, ID Proof, Address Details, Basic Details.</li>
                         <li>Ready scan documents related to recruitment form - Photo, Sign, ID Proof, Etc.</li>
@@ -137,57 +152,90 @@
                     </ul>
                 </section>
 
-                <section class="table-card glass full-width">
-                     <h3><i class="ph ph-link-simple"></i> Direct Official Links</h3>
-                     <table>
+                <section class="table-card glass full-width" style="border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem;">
+                     <h3 style="background: rgba(244, 63, 94, 0.1); padding: 1rem; font-size: 1.1rem;"><i class="ph-bold ph-link-simple"></i> Direct Official Links</h3>
+                     <table style="width: 100%; border-collapse: collapse;">
                          <tr>
-                             <td>Apply Online / Registration</td>
-                             <td class="btn-cell"><a href="#" target="_blank" class="btn btn-sm btn-primary">Click Here</a></td>
+                             <td style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">Apply Online / Registration</td>
+                             <td class="btn-cell" style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: right;"><a href="#" target="_blank" class="btn-cta-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Click Here</a></td>
                          </tr>
                          <tr>
-                             <td>Download Official Notification</td>
-                             <td class="btn-cell"><a href="#" target="_blank" class="btn btn-sm btn-outline">Notification</a></td>
+                             <td style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">Download Official Notification</td>
+                             <td class="btn-cell" style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: right;"><a href="#" target="_blank" class="btn-cta-outline" style="padding: 0.4rem 1.2rem; font-size: 0.85rem;">Notification</a></td>
                          </tr>
                          <tr>
-                             <td>Join WhatsApp Group</td>
-                             <td class="btn-cell"><a href="#" target="_blank" class="btn btn-sm btn-outline">Join Now</a></td>
+                             <td style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 600;">Join WhatsApp Group</td>
+                             <td class="btn-cell" style="padding: 1rem; border-bottom: 1px solid var(--border); text-align: right;"><a href="#" target="_blank" class="btn-cta-outline" style="padding: 0.4rem 1.2rem; font-size: 0.85rem; border-color: #25D366; color: #25D366;">Join Now</a></td>
                          </tr>
                          <tr>
-                             <td>Official Website</td>
-                             <td class="btn-cell"><a href="#" target="_blank" class="btn btn-sm btn-outline">Visit Here</a></td>
+                             <td style="padding: 1rem; font-weight: 600;">Official Website</td>
+                             <td class="btn-cell" style="padding: 1rem; text-align: right;"><a href="#" target="_blank" class="btn-cta-outline" style="padding: 0.4rem 1.2rem; font-size: 0.85rem;">Visit Here</a></td>
                          </tr>
                      </table>
                 </section>
             </div>
 
             <aside class="detail-sidebar">
-                <section class="whatsapp-card glass">
-                    <i class="ph-bold ph-whatsapp-logo"></i>
-                    <h4>Job Alerts 2026</h4>
-                    <p>Get instant updates for <strong>{{TITLE}}</strong> and other jobs.</p>
-                    <a href="#" class="btn btn-whatsapp">Join Channel</a>
-                </section>
-                
-                <section class="info-card glass" style="margin-top: 2rem;">
-                    <h4>General Instructions</h4>
-                    <ul class="sidebar-list">
-                        <li>Check Eligibility First</li>
-                        <li>Pay Exam Fee on Time</li>
-                        <li>Save Printout Copy</li>
-                        <li>Check Result Regularly</li>
-                    </ul>
+                <section class="whatsapp-card glass" style="padding: 2rem; border-radius: 25px; text-align: center; position: sticky; top: 120px;">
+                    <i class="ph-fill ph-whatsapp-logo" style="font-size: 3rem; color: #25D366; margin-bottom: 1rem; display: block;"></i>
+                    <h4 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Job Alerts 2026</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 1.5rem;">Get instant updates for <strong>{{TITLE}}</strong> and other jobs.</p>
+                    <a href="#" class="btn-cta-primary" style="width: 100%; justify-content: center; background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">Join Channel</a>
                 </section>
             </aside>
         </div>
     </main>
 
-    <footer class="glass-footer">
-        <div class="container footer-content">
-            <div class="copyright">
-                &copy; 2026 Sarkari Result Premium.
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════ -->
+    <footer class="glass-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand info -->
+                <div class="footer-info">
+                    <div class="logo" style="margin-bottom:1rem;">
+                        <i class="ph-bold ph-graduation-cap"></i>
+                        <span>Sarkari<span class="highlight">Result</span></span>
+                    </div>
+                    <p>The most trusted destination for government job updates. Providing accurate information with lightning speed for aspirants across India.</p>
+                </div>
+                <!-- Footer links (2×2 grid) -->
+                <div class="footer-links" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    <a href="about-us.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-info"></i> About Us</a>
+                    <a href="contact-us.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-envelope"></i> Contact Us</a>
+                    <a href="privacy-policy.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-shield-check"></i> Privacy Policy</a>
+                    <a href="disclaimer.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-warning-circle"></i> Disclaimer</a>
+                    <a href="faq.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-question"></i> FAQ</a>
+                    <a href="sitemap.html" style="text-decoration:none; color:inherit; opacity:0.8;"><i class="ph ph-map-trifold"></i> Sitemap</a>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="footer-disclaimer" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.8rem; opacity: 0.6; line-height: 1.6;">
+                <strong>Disclaimer:</strong> This website is not associated with any government department or recruitment board. All information is sourced from official notifications for reference purposes only. Candidates are strongly advised to verify all details on the respective official portals before taking any action.
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom" style="margin-top: 1.5rem; text-align: center; font-size: 0.85rem; font-weight: 500; opacity: 0.8;">
+                <span>&copy; 2026 Sarkari Result Premium. Made with</span>
+                <i class="ph-fill ph-heart" style="color: var(--accent);"></i>
+                <span>for India's job seekers.</span>
             </div>
         </div>
     </footer>
+
+    <!-- ═══════════════════════════════════════════
+         SOCIAL FLOAT BUTTONS
+    ════════════════════════════════════════════ -->
+    <div class="social-float" aria-label="Social Links">
+        <a href="#" class="social-btn whatsapp" aria-label="WhatsApp">
+            <i class="ph-fill ph-whatsapp-logo"></i>
+        </a>
+        <a href="#" class="social-btn telegram" aria-label="Telegram">
+            <i class="ph-fill ph-telegram-logo"></i>
+        </a>
+    </div>
 
     <script src="../script.js"></script>
 </body>

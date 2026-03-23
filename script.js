@@ -608,20 +608,19 @@ function initFAQ() {
 function initTheme() {
     const toggle = document.getElementById('theme-toggle');
     const body = document.body;
-    
-    // Theme is partially handled by inline script, but let's ensure full sync
+
+    // Sync initial theme on both body class and html[data-theme]
     const savedTheme = localStorage.getItem('sarkari-theme') || 'light-theme';
     body.className = savedTheme;
+    document.documentElement.setAttribute('data-theme', savedTheme);
     updateToggleIcon(body, toggle);
 
     toggle.addEventListener('click', () => {
-        if (body.classList.contains('light-theme')) {
-            body.classList.replace('light-theme', 'dark-theme');
-            localStorage.setItem('sarkari-theme', 'dark-theme');
-        } else {
-            body.classList.replace('dark-theme', 'light-theme');
-            localStorage.setItem('sarkari-theme', 'light-theme');
-        }
+        const nextTheme = body.classList.contains('light-theme') ? 'dark-theme' : 'light-theme';
+        body.classList.remove('light-theme', 'dark-theme');
+        body.classList.add(nextTheme);
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('sarkari-theme', nextTheme);
         updateToggleIcon(body, toggle);
     });
 }
@@ -695,14 +694,32 @@ function populateUI() {
     const heroGrid = document.getElementById('hero-grid');
     if (heroGrid) {
         heroGrid.innerHTML = '';
-        data.trending.forEach(item => {
+        data.trending.forEach((item, index) => {
             const card = document.createElement('div');
             card.className = 'hero-card';
             const id = slugify(item.title);
+            
+            // Cycle through some nice icons
+            const icons = ['ph-sword', 'ph-anchor', 'ph-shield', 'ph-fire', 'ph-lightning', 'ph-trophy'];
+            const iconClass = icons[index % icons.length];
+            
             card.innerHTML = `
-                <a href="links/${id}.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                    <h4>${item.title}</h4>
-                    <span class="tag">${item.tag}</span>
+                <a href="links/${id}.html" style="text-decoration:none; color:inherit;">
+                    <i class="ph-duotone ${iconClass} card-icon"></i>
+                    <div class="card-content">
+                        <div>
+                            <div class="live-indicator">
+                                <div class="live-dot"></div> ${item.isNew ? 'NEW' : 'LIVE'}
+                            </div>
+                            <span class="tag">${item.tag || 'Trending'}</span>
+                            <h3 class="massive-title">${item.title}</h3>
+                            <p class="sub-title">Status: Active Update</p>
+                        </div>
+                        <div class="card-meta">
+                            <i class="ph-bold ph-clock"></i>
+                            <span>Ending Soon • Online Form</span>
+                        </div>
+                    </div>
                 </a>
             `;
             heroGrid.appendChild(card);
@@ -767,12 +784,16 @@ function renderList(elementId, items, limit = null, showDate = false) {
         
         let lastDateHtml = '';
         if (showDate) {
-            const lastDateText = item.lastDate ? `Last Date: ${item.lastDate}` : 'Coming Soon';
+            const lastDateText = item.lastDate 
+                ? `<span class="date-prefix">Last Date: </span><span class="date-value">${item.lastDate}</span>` 
+                : `<span class="date-prefix"></span><span class="date-value">Soon</span>`;
             lastDateHtml = `<span class="last-date">${lastDateText}</span>`;
         }
         
         li.innerHTML = `
-            <a href="${url}" class="job-title">${item.title}</a>
+            <a href="${url}" class="job-title">
+                <span>${item.title}</span>
+            </a>
             ${lastDateHtml}
         `;
         list.appendChild(li);

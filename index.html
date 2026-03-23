@@ -3,346 +3,410 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sarkari Result 2026 - Premium Job Portal</title>
-    <meta name="description" content="Get Latest Government Jobs, Admit Cards, Results, Answer Keys, and Admission updates with a premium experience.">
+    <title>Sarkari Result 2026 — India's Fastest Job Update Engine</title>
+    <meta name="description" content="Get India's latest Government Jobs, Admit Cards, Results, Answer Keys, and Admissions updates instantly. Sarkari Result 2026 — the most trusted recruitment engine.">
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="style.css">
+    <!-- Apply theme before paint to avoid flash -->
     <script>
-        (function() {
-            const savedTheme = localStorage.getItem('sarkari-theme') || 'light-theme';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+        (function () {
+            const saved = localStorage.getItem('sarkari-theme') || 'light-theme';
+            document.documentElement.setAttribute('data-theme', saved);
         })();
     </script>
 </head>
-<body class="light-theme">
+<body>
+    <!-- Inline theme sync (body class kept for any legacy JS) -->
     <script>
-        (function() {
-            const savedTheme = localStorage.getItem('sarkari-theme') || 'light-theme';
-            document.body.className = savedTheme;
+        (function () {
+            const saved = localStorage.getItem('sarkari-theme') || 'light-theme';
+            document.body.className = saved;
         })();
     </script>
-    <div class="blob-container">
+
+    <!-- ═══════════════════════════════════════════
+         ANIMATED BACKGROUND BLOBS
+    ════════════════════════════════════════════ -->
+    <div class="blob-container" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
 
-    <header class="glass-nav">
+    <!-- ═══════════════════════════════════════════
+         NAVBAR
+    ════════════════════════════════════════════ -->
+    <header class="glass-nav" role="banner">
         <div class="container nav-content">
-            <div class="logo">
+            <!-- Logo -->
+            <a href="#home" class="logo" aria-label="Sarkari Result Home">
                 <i class="ph-bold ph-graduation-cap"></i>
                 <span>Sarkari<span class="highlight">Result</span></span>
-            </div>
-            <nav class="desktop-nav">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav" aria-label="Main navigation">
                 <a href="#home" class="active">Home</a>
-                <a href="#latest-jobs">Latest Jobs</a>
+                <a href="#latest-jobs">Jobs</a>
                 <a href="#admit-card">Admit Card</a>
                 <a href="#result">Result</a>
-                <div class="dropdown">
-                    <a href="#" class="more-link">More <i class="ph ph-caret-down"></i></a>
-                    <div class="dropdown-content glass">
-                        <a href="#result">Results</a>
-                        <a href="#admit-card">Admit Card</a>
-                        <a href="#latest-jobs">Latest Jobs</a>
-                        <a href="#answer-key" class="separator">Answer Key</a>
-                        <a href="#syllabus">Syllabus</a>
-                        <a href="#admission">Admission</a>
-                        <a href="#documents">Verification</a>
-                    </div>
-                </div>
+                <a href="#answer-key">Answer Key</a>
+                <a href="#admission">Admission</a>
             </nav>
+
+            <!-- Nav Actions -->
             <div class="nav-actions">
-                <div class="search-box">
-                    <i class="ph ph-magnifying-glass"></i>
-                    <input type="text" placeholder="Search...">
+                <div class="search-box" role="search">
+                    <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" placeholder="Search jobs, results..." aria-label="Search">
                 </div>
-                <button id="theme-toggle" class="icon-btn">
-                    <i class="ph ph-moon"></i>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="ph ph-sun"></i>
                 </button>
-                <button id="mobile-menu-btn" class="icon-btn mobile-only">
+                <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
                     <i class="ph ph-list"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════ -->
     <main class="container" id="home">
-        
-        <!-- Hero Section: Trending -->
-        <section class="hero-section">
+
+        <!-- ── HERO SECTION ───────────────────────── -->
+        <section class="hero-section" aria-labelledby="hero-heading">
             <div class="main-landing-title">
-                <h1 class="landing-heading">Sarkari Updates <span class="highlight-italic">Sabse Tez.</span></h1>
-                <p class="landing-subtext">India ka ultimate job update engine. Latest Government Jobs, Results, aur Admit Cards ki notifications paayein bina kisi delay ke.</p>
+                <h1 class="landing-heading" id="hero-heading">
+                    Sarkari Updates <span class="highlight-italic">Sabse Tez.</span>
+                </h1>
+                <p class="landing-subtext">
+                    India's most trusted recruitment engine — latest Government Jobs, Results & Admit Cards,
+                    bina kisi delay ke. Stay ahead, always.
+                </p>
             </div>
-            
-            <div class="hero-grid">
+
+            <!-- CTA Buttons -->
+            <div class="hero-ctas">
+                <a href="#latest-jobs" class="btn-cta-primary">
+                    <i class="ph-bold ph-briefcase"></i> Explore Jobs
+                </a>
+                <a href="#result" class="btn-cta-outline">
+                    <i class="ph-bold ph-check-circle"></i> Check Results
+                </a>
+            </div>
+
+            <!-- Hero Cards Grid -->
+            <div class="hero-grid" id="trending-grid">
+
+                <!-- FEATURED card (span 2×2) -->
                 <div class="hero-card featured">
-                    <a href="links/indian-army-agniveer-cee-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
+                    <a href="links/indian-army-agniveer-cee-form-2026.html" aria-label="Indian Army Agniveer CEE Form 2026">
                         <i class="ph-duotone ph-sword card-icon"></i>
                         <div class="card-content">
                             <div>
                                 <div class="live-indicator">
                                     <div class="live-dot"></div> LIVE NOW
                                 </div>
-                                <h3 class="massive-title">Indian</h3>
-                                <h4 class="sub-title">Army Agniveer CEE Form 2026</h4>
+                                <span class="tag">Trending</span>
+                                <h3 class="massive-title">Indian Army Agniveer CEE Form 2026</h3>
+                                <p class="sub-title">Closing on: 13/02/2026</p>
                             </div>
                             <div class="card-meta">
-                                <i class="ph-bold ph-clock"></i> <span>Ending Soon • Online Form</span>
+                                <i class="ph-bold ph-clock"></i>
+                                <span>Ending Soon • Online Form</span>
                             </div>
                         </div>
                     </a>
                 </div>
+
+                <!-- Card 2 -->
                 <div class="hero-card">
-                    <a href="links/bihar-iti-cat-admission-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                        <i class="ph-duotone ph-student card-icon"></i>
+                    <a href="links/indian-navy-ssr-mr-inet-2026.html">
+                        <i class="ph-duotone ph-anchor card-icon"></i>
                         <div class="card-content">
                             <div>
-                                <span class="tag">Admission</span>
-                                <h3 class="massive-title">Bihar</h3>
-                                <h4 class="sub-title">ITI CAT Admission Form 2026</h4>
+                                <span class="tag">New Form</span>
+                                <h3 class="massive-title">Indian Navy SSR / MR INET 2026</h3>
+                                <p class="sub-title">Closing on: Available Now</p>
                             </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-calendar"></i> <span>Open Now</span>
-                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-calendar"></i> <span>Open Now</span></div>
                         </div>
                     </a>
                 </div>
+
+                <!-- Card 3 -->
                 <div class="hero-card">
-                    <a href="links/rrb-alp-form-2026-11127-posts.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
+                    <a href="links/rrc-scr-apprentice-online-form-2026.html">
                         <i class="ph-duotone ph-train card-icon"></i>
                         <div class="card-content">
                             <div>
                                 <span class="tag">Railway</span>
-                                <h3 class="massive-title">RRB</h3>
-                                <h4 class="sub-title">ALP Form 2026 (11,127 Posts)</h4>
+                                <h3 class="massive-title">Railway RRC SCR Apprentice 2026</h3>
+                                <p class="sub-title">Closing on: Apply Online</p>
                             </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-users"></i> <span>High Demand</span>
-                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-users"></i> <span>High Demand</span></div>
                         </div>
                     </a>
                 </div>
+
+                <!-- Card 4 -->
                 <div class="hero-card">
-                    <a href="links/uptet-online-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
+                    <a href="links/upsssc-teacher-cadre-2026.html">
+                        <i class="ph-duotone ph-identification-card card-icon"></i>
+                        <div class="card-content">
+                            <div>
+                                <span class="tag">Upcoming</span>
+                                <h3 class="massive-title">UPSSSC Teacher Cadre 2026</h3>
+                                <p class="sub-title">Closing on: Upcoming</p>
+                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-bell-ringing"></i> <span>New Update</span></div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="hero-card">
+                    <a href="links/mpesb-van-rakshak-2026.html">
+                        <i class="ph-duotone ph-briefcase card-icon"></i>
+                        <div class="card-content">
+                            <div>
+                                <span class="tag">State Job</span>
+                                <h3 class="massive-title">MPESB Van Rakshak 2026</h3>
+                                <p class="sub-title">Closing on: Available</p>
+                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-map-pin"></i> <span>State Level</span></div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 6 (below featured, row 2) -->
+                <div class="hero-card">
+                    <a href="links/csbc-bihar-police-constable-2026.html">
+                        <i class="ph-duotone ph-shield card-icon"></i>
+                        <div class="card-content">
+                            <div>
+                                <span class="tag">Bihar</span>
+                                <h3 class="massive-title">CSBC Bihar Police Constable 2026</h3>
+                                <p class="sub-title">Closing on: Apply Now</p>
+                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-fire"></i> <span>Trending</span></div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="hero-card">
+                    <a href="links/uptet-online-form-2026.html">
                         <i class="ph-duotone ph-chalkboard-teacher card-icon"></i>
                         <div class="card-content">
                             <div>
                                 <span class="tag">Teaching</span>
-                                <h3 class="massive-title">UPTET</h3>
-                                <h4 class="sub-title">Online Form 2026</h4>
+                                <h3 class="massive-title">UPTET 2026 Online Form</h3>
+                                <p class="sub-title">Closing on: Available Now</p>
                             </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-bell-ringing"></i> <span>New Update</span>
-                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-graduation-cap"></i> <span>Education</span></div>
                         </div>
                     </a>
                 </div>
+
+                <!-- Card 8 -->
                 <div class="hero-card">
-                    <a href="links/kvs-class-1-online-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                        <i class="ph-duotone ph-book-open card-icon"></i>
+                    <a href="links/upsc-cms-online-form-2026.html">
+                        <i class="ph-duotone ph-first-aid card-icon"></i>
                         <div class="card-content">
                             <div>
-                                <span class="tag">Admission</span>
-                                <h3 class="massive-title">KVS</h3>
-                                <h4 class="sub-title">Class 1 Online Form 2026</h4>
+                                <span class="tag">Medical</span>
+                                <h3 class="massive-title">UPSC CMS Online Form 2026</h3>
+                                <p class="sub-title">Closing on: Available</p>
                             </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-info"></i> <span>Apply Soon</span>
-                            </div>
+                            <div class="card-meta"><i class="ph-bold ph-heart"></i> <span>UPSC</span></div>
                         </div>
                     </a>
                 </div>
-                <div class="hero-card">
-                    <a href="links/railway-rrb-alp-online-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                        <i class="ph-duotone ph-briefcase card-icon"></i>
-                        <div class="card-content">
-                            <div>
-                                <span class="tag">Jobs</span>
-                                <h3 class="massive-title">Railway</h3>
-                                <h4 class="sub-title">RRB ALP Online Form 2026</h4>
-                            </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-fire"></i> <span>Trending</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="hero-card">
-                    <a href="links/rrc-scr-apprentice-online-form-2026.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                        <i class="ph-duotone ph-certificate card-icon"></i>
-                        <div class="card-content">
-                            <div>
-                                <span class="tag">Apprentice</span>
-                                <h3 class="massive-title">RRC</h3>
-                                <h4 class="sub-title">SCR Apprentice Online Form 2026</h4>
-                            </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-map-pin"></i> <span>Central Region</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="hero-card">
-                    <a href="links/bpsc-teacher-tre-4-0-form.html" style="text-decoration:none; color:inherit; display:block; width:100%; height:100%;">
-                        <i class="ph-duotone ph-scroll card-icon"></i>
-                        <div class="card-content">
-                            <div>
-                                <span class="tag">Latest</span>
-                                <h3 class="massive-title">BPSC</h3>
-                                <h4 class="sub-title">Teacher TRE 4.0 Form</h4>
-                            </div>
-                            <div class="card-meta">
-                                <i class="ph-bold ph-lightning"></i> <span>Fast Track</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+
             </div>
         </section>
 
-        <!-- All Content Sections Together for Flexible Layout -->
-        <div class="content-sections-wrapper">
-            <!-- GROUP 1: CORE UPDATES -->
-            <section class="content-card glass" id="latest-jobs">
+        <!-- ── CONTENT SECTIONS ───────────────────── -->
+        <div class="container">
+            <div class="content-sections-wrapper">
+
+            <!-- ── CORE UPDATES (Row 1) ── -->
+            <section class="content-card glass" id="latest-jobs" aria-labelledby="lj-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-briefcase"></i> Latest Jobs</h3>
+                    <h3 id="lj-title"><i class="ph-bold ph-briefcase"></i> Latest Jobs</h3>
                     <a href="category.html?type=latestJobs" class="view-all">View All</a>
                 </div>
                 <ul class="link-list" id="latest-jobs-list"></ul>
             </section>
 
-            <section class="content-card glass" id="answer-key">
+            <section class="content-card glass" id="result" aria-labelledby="res-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-key"></i> Answer Key</h3>
-                    <a href="category.html?type=answerKey" class="view-all">View All</a>
-                </div>
-                <ul class="link-list" id="answer-key-list"></ul>
-            </section>
-            
-            <div class="section-divider mobile-only">
-                <span class="divider-text">RESULTS & ADMIT CARDS</span>
-            </div>
-
-            <!-- GROUP 2: EXAM RESULTS -->
-            <section class="content-card glass" id="result">
-                <div class="card-header">
-                    <h3><i class="ph-bold ph-check-circle"></i> Results</h3>
+                    <h3 id="res-title"><i class="ph-bold ph-check-circle"></i> Results</h3>
                     <a href="category.html?type=results" class="view-all">View All</a>
                 </div>
                 <ul class="link-list" id="results-list"></ul>
             </section>
 
-            <section class="content-card glass" id="admit-card">
+            <section class="content-card glass" id="admit-card" aria-labelledby="ac-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-identification-card"></i> Admit Card</h3>
+                    <h3 id="ac-title"><i class="ph-bold ph-identification-card"></i> Admit Card</h3>
                     <a href="category.html?type=admitCard" class="view-all">View All</a>
                 </div>
                 <ul class="link-list" id="admit-card-list"></ul>
             </section>
 
-            <div class="section-divider mobile-only">
-                <span class="divider-text">SYLLABUS & ADMISSIONS</span>
-            </div>
-
-            <!-- GROUP 3: RESOURCES -->
-            <section class="content-card glass" id="syllabus">
+            <!-- ── CORE UPDATES (Row 2) ── -->
+            <section class="content-card glass" id="answer-key" aria-labelledby="ak-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-book-open"></i> Syllabus</h3>
-                    <a href="category.html?type=syllabus" class="view-all">View All</a>
+                    <h3 id="ak-title"><i class="ph-bold ph-key"></i> Answer Key</h3>
+                    <a href="category.html?type=answerKey" class="view-all">View All</a>
                 </div>
-                <ul class="link-list" id="syllabus-list"></ul>
+                <ul class="link-list" id="answer-key-list"></ul>
             </section>
 
-            <section class="content-card glass" id="admission">
+            <section class="content-card glass" id="admission" aria-labelledby="adm-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-student"></i> Admission</h3>
+                    <h3 id="adm-title"><i class="ph-bold ph-student"></i> Admission</h3>
                     <a href="category.html?type=admission" class="view-all">View All</a>
                 </div>
                 <ul class="link-list" id="admission-list"></ul>
             </section>
 
-            <div class="section-divider mobile-only">
-                <span class="divider-text">OTHER UPDATES</span>
-            </div>
-
-            <!-- GROUP 4: MISC -->
-            <section class="content-card glass" id="documents">
+            <section class="content-card glass" id="syllabus" aria-labelledby="syl-title">
                 <div class="card-header">
-                    <h3><i class="ph-bold ph-files"></i> Verification</h3>
+                    <h3 id="syl-title"><i class="ph-bold ph-book-open"></i> Syllabus</h3>
+                    <a href="category.html?type=syllabus" class="view-all">View All</a>
+                </div>
+                <ul class="link-list" id="syllabus-list"></ul>
+            </section>
+
+            <!-- ── FINAL ROW ── -->
+            <section class="content-card glass" id="documents" aria-labelledby="doc-title">
+                <div class="card-header">
+                    <h3 id="doc-title"><i class="ph-bold ph-files"></i> Verification</h3>
                     <a href="category.html?type=documents" class="view-all">View All</a>
                 </div>
                 <ul class="link-list" id="documents-list"></ul>
             </section>
         </div>
+    </div>
 
-        <!-- FAQ Section -->
-        <section class="faq-section" id="faq">
-            <div class="section-header">
-                <h2><i class="ph-bold ph-question"></i> Frequently Asked Questions</h2>
-                <p>Common queries about Sarkari Result services</p>
-            </div>
-            <div class="faq-grid">
-                <div class="faq-item">
-                    <div class="faq-question">What is Sarkari Result? <i class="ph ph-caret-down"></i></div>
-                    <div class="faq-answer">Sarkari Result is the most trusted website for government job updates, including results, admit cards, and latest online forms across India.</div>
+        <!-- ── FAQ SECTION ────────────────────────── -->
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faq-title"><i class="ph-bold ph-question"></i> Frequently Asked Questions</h2>
+                    <p>Simple answers to common queries about Sarkari Result services</p>
                 </div>
-                <div class="faq-item">
-                    <div class="faq-question">How to check Sarkari Result? <i class="ph ph-caret-down"></i></div>
-                    <div class="faq-answer">Visit SarkariResult.com, navigate to the 'Results' section, and click on the specific exam link to view your score or merit list.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Is Sarkari Result a government website? <i class="ph ph-caret-down"></i></div>
-                    <div class="faq-answer">No, Sarkari Result is an independent information portal and is not affiliated with any government department.</div>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question" role="button" aria-expanded="false">
+                            What is Sarkari Result?
+                            <i class="ph ph-caret-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Sarkari Result is India's most trusted government job portal, delivering real-time updates on results, admit cards, answer keys, and the latest online forms across all states and central recruitments.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" role="button" aria-expanded="false">
+                            How to download Admit Cards?
+                            <i class="ph ph-caret-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Navigate to the "Admit Card" section, find your exam, and click on the relevant link. You'll be redirected to the official portal where you can download using your registration number.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" role="button" aria-expanded="false">
+                            Are the updates authentic?
+                            <i class="ph ph-caret-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes. All information is sourced directly from official government notifications and recruitment board portals. We verify every update before publishing it on our platform.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" role="button" aria-expanded="false">
+                            How to apply for jobs?
+                            <i class="ph ph-caret-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Click on any job listing to view complete details including eligibility, important dates, and the official application link. Always apply through the official recruitment website.
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEO Content -->
-        <section class="seo-content">
-            <h2>Sarkari Result 2026: Latest Government Jobs & Results</h2>
-            <p>Welcome to Sarkari Result 2026, your premier destination for the most accurate and timely government job notifications. We provide comprehensive updates on UP Police, SSC, Railway, Banking, and State Government Jobs.</p>
-            <p>Our platform ensures that you never miss an update on Admit Cards, Answer Keys, and Admission forms. With our premium interface, browsing through thousands of job listings is now faster and more intuitive than ever.</p>
+        <!-- ── SEO CONTENT ────────────────────────── -->
+        <section class="seo-content" aria-label="About Sarkari Result">
+            <div class="container">
+                <h2>Sarkari Result 2026: The Ultimate Career Hub</h2>
+                <p>Welcome to the next generation of government job portals. We bridge the gap between aspirants and opportunities with high-speed updates, verified content, and a premium interface designed for the modern user.</p>
+                <p>From SSC, Railway, Banking, UPSC, and State Government Jobs to Admit Cards, Answer Keys, and Admission forms — get everything in one place, without delay.</p>
+            </div>
         </section>
+
     </main>
 
-    <footer class="glass-footer">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <div class="logo">
-                     <i class="ph-bold ph-graduation-cap"></i>
-                    <span>Sarkari<span class="highlight">Result</span></span>
-                </div>
-                <p>The most trusted destination for government job updates. Providing accurate information for over a decade.</p>
-            </div>
-            <div class="footer-links">
-                <a href="links/about-us.html"><i class="ph ph-info"></i> About Us</a>
-                <a href="links/contact-us.html"><i class="ph ph-envelope"></i> Contact Us</a>
-                <a href="links/privacy-policy.html"><i class="ph ph-shield-check"></i> Privacy Policy</a>
-                <a href="links/disclaimer.html"><i class="ph ph-warning-circle"></i> Disclaimer</a>
-                <a href="links/faq.html"><i class="ph ph-question"></i> FAQ</a>
-            </div>
-        </div>
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════ -->
+    <footer class="glass-footer" role="contentinfo">
         <div class="container">
-            <div class="footer-disclaimer">
-                <p><strong>Disclaimer:</strong> This website is not associated with any government department or recruitment board. We only provide research-based information sourced from official notifications. Users are advised to verify all details on official portals before taking any action.</p>
+            <div class="footer-content">
+                <!-- Brand info -->
+                <div class="footer-info">
+                    <div class="logo" style="margin-bottom:1rem;">
+                        <i class="ph-bold ph-graduation-cap"></i>
+                        <span>Sarkari<span class="highlight">Result</span></span>
+                    </div>
+                    <p>The most trusted destination for government job updates. Providing accurate information with lightning speed for aspirants across India.</p>
+                </div>
+                <!-- Footer links (2×2 grid) -->
+                <div class="footer-links">
+                    <a href="links/about-us.html"><i class="ph ph-info"></i> About Us</a>
+                    <a href="links/contact-us.html"><i class="ph ph-envelope"></i> Contact Us</a>
+                    <a href="links/privacy-policy.html"><i class="ph ph-shield-check"></i> Privacy Policy</a>
+                    <a href="links/disclaimer.html"><i class="ph ph-warning-circle"></i> Disclaimer</a>
+                    <a href="links/faq.html"><i class="ph ph-question"></i> FAQ</a>
+                    <a href="links/sitemap.html"><i class="ph ph-map-trifold"></i> Sitemap</a>
+                </div>
             </div>
+
+            <!-- Disclaimer -->
+            <div class="footer-disclaimer">
+                <strong>Disclaimer:</strong> This website is not associated with any government department or recruitment board. All information is sourced from official notifications for reference purposes only. Candidates are strongly advised to verify all details on the respective official portals before taking any action.
+            </div>
+
+            <!-- Copyright -->
             <div class="footer-bottom">
-                <p>&copy; 2026 Sarkari Result Premium. All rights reserved.</p>
+                <span>&copy; 2026 Sarkari Result Premium. Made with</span>
+                <i class="ph-fill ph-heart"></i>
+                <span>for India's job seekers.</span>
             </div>
         </div>
     </footer>
 
-    <!-- Social Float -->
-    <div class="social-float">
-        <a href="#" class="social-btn whatsapp"><i class="ph-fill ph-whatsapp-logo"></i></a>
-        <a href="#" class="social-btn telegram"><i class="ph-fill ph-telegram-logo"></i></a>
+    <!-- ═══════════════════════════════════════════
+         SOCIAL FLOAT BUTTONS
+    ════════════════════════════════════════════ -->
+    <div class="social-float" aria-label="Social Links">
+        <a href="#" class="social-btn whatsapp" aria-label="WhatsApp">
+            <i class="ph-fill ph-whatsapp-logo"></i>
+        </a>
+        <a href="#" class="social-btn telegram" aria-label="Telegram">
+            <i class="ph-fill ph-telegram-logo"></i>
+        </a>
     </div>
 
     <script src="script.js"></script>
